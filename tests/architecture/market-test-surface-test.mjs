@@ -45,4 +45,4 @@ for (const marker of markers)
     `test bundle omitted Market test surface marker ${marker}`,
   );
 
-console.log("stage3x Market test-surface isolation tests passed");
+console.log("Market test-surface isolation tests passed");

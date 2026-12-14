@@ -1,16 +1,12 @@
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-import { resolve } from "node:path";
+import * as vue from "vue";
 
 import {
   readCapturedBuildingGenerationWitness,
   trackCapturedBuildingGenerationStructure,
 } from "../../../src/adapters/evolve/progression/build/captured-building-generation.ts";
 
-const root = resolve(import.meta.dirname, "../../..");
-const requireTools = createRequire(resolve(root, "tools/package.json"));
-const vue = requireTools("vue");
-assert.equal(requireTools("vue/package.json").version, "3.5.22");
+assert.equal(vue.version, "3.5.22");
 
 // Native game Building records are created as object literals and restored from JSON. Vue's `in`
 // dependency tracks the named key precisely; own-property membership is equivalent under that

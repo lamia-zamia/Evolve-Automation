@@ -142,7 +142,7 @@ const noSmelterCapacity = planSmelter({
 });
 assert.ok(noSmelterCapacity.smeltAdjustments.every(({ delta }) => delta === 0));
 
-const validityEpoch = "p12g:captured-enabled-state";
+const validityEpoch = "production:captured-enabled-state";
 const comparison = compareGoalStrategies(
   "current-action:tech-steel_containers",
   [{ resourceId: "Steel", poolId: "anywhere", amount: 250 }],
@@ -204,4 +204,4 @@ assert.ok(
   ),
 );
 
-console.log("P12G controlled production marginal tests passed");
+console.log("Controlled production marginal tests passed");

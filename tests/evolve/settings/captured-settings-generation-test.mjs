@@ -9,8 +9,7 @@
  */
 
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-import { resolve } from "node:path";
+import * as vue from "vue";
 
 import { createCapturedSettingsDefaults } from "../../../src/adapters/evolve/captured-settings-defaults.ts";
 import { installVueCapture } from "../../../src/adapters/evolve/vue-capture.ts";
@@ -23,11 +22,6 @@ import {
   createSettingsRoot,
   DEFAULT_CONTROL_IDS,
 } from "../../support/captured-settings.mjs";
-
-const requireTools = createRequire(
-  resolve(import.meta.dirname, "../../../tools/package.json"),
-);
-const vue = requireTools("vue");
 
 function nativeBuilding(binding) {
   const struct = binding.slice(binding.indexOf("-") + 1);
